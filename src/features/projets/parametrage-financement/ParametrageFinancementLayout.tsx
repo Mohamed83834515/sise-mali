@@ -30,9 +30,9 @@ export default function ParametrageFinancementLayout() {
         <div className='flex items-center gap-3'>
           <WalletCards className='text-muted-foreground h-8 w-8' />
           <div>
-            <h1 className='text-3xl font-bold'>Paramétrage financement</h1>
+            <h1 className='text-3xl font-bold'>Financements</h1>
             <p className='text-muted-foreground mt-1'>
-              Configurez les référentiels de financement et les envergures des projets.
+              Modes et états de financement, envergures et niveaux d'avancement des projets.
             </p>
           </div>
         </div>

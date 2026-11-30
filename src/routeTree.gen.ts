@@ -36,6 +36,7 @@ import { Route as AuthenticatedUsersIndexRouteImport } from './routes/_authentic
 import { Route as authSetPasswordUidTokenRouteImport } from './routes/(auth)/set-password/$uid/$token'
 import { Route as AuthenticatedParametrageActeursIndexRouteImport } from './routes/_authenticated/parametrage/acteurs/index'
 import { Route as AuthenticatedParametrageDictionnaireIndicateursIndexRouteImport } from './routes/_authenticated/parametrage/dictionnaire-indicateurs/index'
+import { Route as AuthenticatedParametrageFinancementIndexRouteImport } from './routes/_authenticated/parametrage/financement/index'
 import { Route as AuthenticatedParametrageLocalitesIndexRouteImport } from './routes/_authenticated/parametrage/localites/index'
 import { Route as AuthenticatedParametragePartenaireFinancierIndexRouteImport } from './routes/_authenticated/parametrage/partenaire-financier/index'
 import { Route as AuthenticatedParametragePlansDeSiteIndexRouteImport } from './routes/_authenticated/parametrage/plans-de-site/index'
@@ -218,6 +219,12 @@ const AuthenticatedParametrageDictionnaireIndicateursIndexRoute =
   AuthenticatedParametrageDictionnaireIndicateursIndexRouteImport.update({
     id: '/parametrage/dictionnaire-indicateurs/',
     path: '/parametrage/dictionnaire-indicateurs/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedParametrageFinancementIndexRoute =
+  AuthenticatedParametrageFinancementIndexRouteImport.update({
+    id: '/parametrage/financement/',
+    path: '/parametrage/financement/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedParametrageLocalitesIndexRoute =
@@ -474,6 +481,7 @@ export interface FileRoutesByFullPath {
   '/suivi-resultats/suivi-indicateurs/$id': typeof AuthenticatedSuiviResultatsSuiviIndicateursIdRoute
   '/parametrage/acteurs/': typeof AuthenticatedParametrageActeursIndexRoute
   '/parametrage/dictionnaire-indicateurs/': typeof AuthenticatedParametrageDictionnaireIndicateursIndexRoute
+  '/parametrage/financement/': typeof AuthenticatedParametrageFinancementIndexRoute
   '/parametrage/localites/': typeof AuthenticatedParametrageLocalitesIndexRoute
   '/parametrage/partenaire-financier/': typeof AuthenticatedParametragePartenaireFinancierIndexRoute
   '/parametrage/plans-de-site/': typeof AuthenticatedParametragePlansDeSiteIndexRoute
@@ -537,6 +545,7 @@ export interface FileRoutesByTo {
   '/suivi-resultats/suivi-indicateurs/$id': typeof AuthenticatedSuiviResultatsSuiviIndicateursIdRoute
   '/parametrage/acteurs': typeof AuthenticatedParametrageActeursIndexRoute
   '/parametrage/dictionnaire-indicateurs': typeof AuthenticatedParametrageDictionnaireIndicateursIndexRoute
+  '/parametrage/financement': typeof AuthenticatedParametrageFinancementIndexRoute
   '/parametrage/localites': typeof AuthenticatedParametrageLocalitesIndexRoute
   '/parametrage/partenaire-financier': typeof AuthenticatedParametragePartenaireFinancierIndexRoute
   '/parametrage/plans-de-site': typeof AuthenticatedParametragePlansDeSiteIndexRoute
@@ -604,6 +613,7 @@ export interface FileRoutesById {
   '/_authenticated/suivi-resultats/suivi-indicateurs/$id': typeof AuthenticatedSuiviResultatsSuiviIndicateursIdRoute
   '/_authenticated/parametrage/acteurs/': typeof AuthenticatedParametrageActeursIndexRoute
   '/_authenticated/parametrage/dictionnaire-indicateurs/': typeof AuthenticatedParametrageDictionnaireIndicateursIndexRoute
+  '/_authenticated/parametrage/financement/': typeof AuthenticatedParametrageFinancementIndexRoute
   '/_authenticated/parametrage/localites/': typeof AuthenticatedParametrageLocalitesIndexRoute
   '/_authenticated/parametrage/partenaire-financier/': typeof AuthenticatedParametragePartenaireFinancierIndexRoute
   '/_authenticated/parametrage/plans-de-site/': typeof AuthenticatedParametragePlansDeSiteIndexRoute
@@ -671,6 +681,7 @@ export interface FileRouteTypes {
     | '/suivi-resultats/suivi-indicateurs/$id'
     | '/parametrage/acteurs/'
     | '/parametrage/dictionnaire-indicateurs/'
+    | '/parametrage/financement/'
     | '/parametrage/localites/'
     | '/parametrage/partenaire-financier/'
     | '/parametrage/plans-de-site/'
@@ -734,6 +745,7 @@ export interface FileRouteTypes {
     | '/suivi-resultats/suivi-indicateurs/$id'
     | '/parametrage/acteurs'
     | '/parametrage/dictionnaire-indicateurs'
+    | '/parametrage/financement'
     | '/parametrage/localites'
     | '/parametrage/partenaire-financier'
     | '/parametrage/plans-de-site'
@@ -800,6 +812,7 @@ export interface FileRouteTypes {
     | '/_authenticated/suivi-resultats/suivi-indicateurs/$id'
     | '/_authenticated/parametrage/acteurs/'
     | '/_authenticated/parametrage/dictionnaire-indicateurs/'
+    | '/_authenticated/parametrage/financement/'
     | '/_authenticated/parametrage/localites/'
     | '/_authenticated/parametrage/partenaire-financier/'
     | '/_authenticated/parametrage/plans-de-site/'
@@ -1039,6 +1052,13 @@ declare module '@tanstack/react-router' {
       path: '/parametrage/dictionnaire-indicateurs'
       fullPath: '/parametrage/dictionnaire-indicateurs/'
       preLoaderRoute: typeof AuthenticatedParametrageDictionnaireIndicateursIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/parametrage/financement/': {
+      id: '/_authenticated/parametrage/financement/'
+      path: '/parametrage/financement'
+      fullPath: '/parametrage/financement/'
+      preLoaderRoute: typeof AuthenticatedParametrageFinancementIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/parametrage/localites/': {
@@ -1356,6 +1376,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedSuiviResultatsSuiviIndicateursIdRoute: typeof AuthenticatedSuiviResultatsSuiviIndicateursIdRoute
   AuthenticatedParametrageActeursIndexRoute: typeof AuthenticatedParametrageActeursIndexRoute
   AuthenticatedParametrageDictionnaireIndicateursIndexRoute: typeof AuthenticatedParametrageDictionnaireIndicateursIndexRoute
+  AuthenticatedParametrageFinancementIndexRoute: typeof AuthenticatedParametrageFinancementIndexRoute
   AuthenticatedParametrageLocalitesIndexRoute: typeof AuthenticatedParametrageLocalitesIndexRoute
   AuthenticatedParametragePartenaireFinancierIndexRoute: typeof AuthenticatedParametragePartenaireFinancierIndexRoute
   AuthenticatedParametragePlansDeSiteIndexRoute: typeof AuthenticatedParametragePlansDeSiteIndexRoute
@@ -1413,6 +1434,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
     AuthenticatedParametrageActeursIndexRoute,
   AuthenticatedParametrageDictionnaireIndicateursIndexRoute:
     AuthenticatedParametrageDictionnaireIndicateursIndexRoute,
+  AuthenticatedParametrageFinancementIndexRoute:
+    AuthenticatedParametrageFinancementIndexRoute,
   AuthenticatedParametrageLocalitesIndexRoute:
     AuthenticatedParametrageLocalitesIndexRoute,
   AuthenticatedParametragePartenaireFinancierIndexRoute:

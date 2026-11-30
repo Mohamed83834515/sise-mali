@@ -85,6 +85,11 @@ export const sidebarData: SidebarData = {
               icon: ClipboardList,
             },
             {
+              title: 'Financements',
+              url: '/parametrage/financement',
+              icon: WalletCards,
+            },
+            {
               title: 'Dictionnaire des indicateurs',
               url: '/parametrage/dictionnaire-indicateurs',
               icon: BookOpen,
@@ -174,12 +179,6 @@ export const sidebarData: SidebarData = {
               url: '/projet-programme/zone-de-collecte',
               icon: MapPin,
             },
-            {
-              title: 'Paramétrage financement',
-              url: '/projet-programme/parametrage-financement',
-              icon: WalletCards,
-            },
-
           ],
         },
 

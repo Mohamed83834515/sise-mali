@@ -83,7 +83,18 @@ export function buildColumns<T>(configs: ColumnConfig<T>[]): ColumnDef<T>[] {
           enableHiding: false,
         }
 
-      case 'text':
+      case 'text': {
+        const keyStr = String(config.key).toLowerCase()
+        const isLongTextKey =
+          keyStr.includes('intitule') ||
+          keyStr.includes('intutile') ||
+          keyStr.includes('libelle') ||
+          keyStr.includes('nom') ||
+          keyStr.includes('description') ||
+          keyStr.includes('designation') ||
+          keyStr.includes('titre') ||
+          keyStr.includes('observation')
+
         return {
           accessorKey: config.key as string,
           header: ({ column }) => (
@@ -92,23 +103,30 @@ export function buildColumns<T>(configs: ColumnConfig<T>[]): ColumnDef<T>[] {
           cell: ({ row }: CellContext<T, unknown>) => (
             <LongText
               className={cn(
-                config.maxWidth ?? 'max-w-36',
+                config.maxWidth ??
+                  (isLongTextKey ? 'min-w-[280px] max-w-none' : 'min-w-[80px] max-w-sm'),
                 config.sticky && 'ps-3'
               )}
             >
               {row.getValue(config.key as string)}
             </LongText>
           ),
-          meta: config.sticky
+          meta: isLongTextKey
             ? {
-                className: cn(
-                  'drop-shadow-[0_1px_2px_rgb(0_0_0_/_0.1)] dark:drop-shadow-[0_1px_2px_rgb(255_255_255_/_0.1)]',
-                  'inset-s-6 ps-0.5 max-md:sticky @4xl/content:table-cell @4xl/content:drop-shadow-none'
-                ),
+                className: 'w-full',
+                thClassName: 'w-full',
               }
-            : undefined,
+            : config.sticky
+              ? {
+                  className: cn(
+                    'drop-shadow-[0_1px_2px_rgb(0_0_0_/_0.1)] dark:drop-shadow-[0_1px_2px_rgb(255_255_255_/_0.1)]',
+                    'inset-s-6 ps-0.5 max-md:sticky @4xl/content:table-cell @4xl/content:drop-shadow-none'
+                  ),
+                }
+              : undefined,
           enableHiding: false,
         }
+      }
 
       case 'combined':
         return {

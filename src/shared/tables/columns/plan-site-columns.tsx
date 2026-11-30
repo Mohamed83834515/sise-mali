@@ -28,22 +28,29 @@ export const buildPlanSiteColumns = (
             type: "text",
             key: "code_ds",
             title: "Code",
+            maxWidth: "w-24 max-w-28",
         },
         {
             type: "text",
             key: "code_relai_ds",
             title: "Sigle",
+            maxWidth: "w-32 max-w-44",
         },
         {
             type: "text",
             key: "intutile_ds",
             title: "Libellé",
+            maxWidth: "min-w-[320px] max-w-none w-full",
         },
     ])
 
     const parentColumns = parentNiveaux.map((parent: any) => ({
         id: `parent_${parent.id_nsc}`,
         header: parent.libelle_nsc,
+        meta: {
+            className: "min-w-[160px]",
+            thClassName: "min-w-[160px]",
+        },
         cell: ({ row }: any) => {
             const hierarchy = getParentHierarchy(row.original)
             const parentIndex = parentNiveaux.findIndex((p: any) => p.id_nsc === parent.id_nsc)
@@ -54,6 +61,10 @@ export const buildPlanSiteColumns = (
     const actionColumn = {
         id: "actions",
         header: "ACTIONS",
+        meta: {
+            className: "w-20 text-right shrink-0",
+            thClassName: "w-20 text-right shrink-0",
+        },
         cell: ({ row }: any) => (
             <GenericRowActions
                 row={row}

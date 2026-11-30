@@ -10,10 +10,8 @@ export const niveauStructureConfigService = {
       );
       return Array.isArray(response) ? response : [];
     } catch (error) {
-      toast.error(
-        "Erreur lors de la récupération des configurations de niveau",
-      );
-      throw error;
+      console.warn("Configurations de niveau structure non disponibles:", error);
+      return [];
     }
   },
 
