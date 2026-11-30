@@ -1,9 +1,8 @@
-
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Link} from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router'
 import { Loader2, LogIn, TriangleAlert } from 'lucide-react'
-import {cn } from '@/lib/utils'
+import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import {
   Form,
@@ -18,8 +17,6 @@ import { PasswordInput } from '@/components/others/password-input'
 import { useLogin } from '@/features/auth'
 import { LoginInput, LoginSchema } from '@/shared/schemas/auth.schemas'
 
-
-
 interface UserAuthFormProps extends React.HTMLAttributes<HTMLFormElement> {
   redirectTo?: string
 }
@@ -29,10 +26,7 @@ export function UserAuthForm({
   redirectTo,
   ...props
 }: UserAuthFormProps) {
-  const {mutate : login, isPending, isError, error} = useLogin()
-
-
- 
+  const { mutate: login, isPending, isError, error } = useLogin()
 
   const form = useForm<LoginInput>({
     resolver: zodResolver(LoginSchema),
@@ -43,9 +37,8 @@ export function UserAuthForm({
   })
 
   function onSubmit(data: LoginInput) {
-    login({id_personnel_perso : data.personal_id , password : data.password})
-
-   }
+    login({ id_personnel_perso: data.personal_id, password: data.password })
+  }
 
   return (
     <Form {...form}>
@@ -59,9 +52,9 @@ export function UserAuthForm({
           name='personal_id'
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Identifiant</FormLabel>
+              <FormLabel>Adresse Email</FormLabel>
               <FormControl>
-                <Input {...field} />
+                <Input placeholder='Adresse Email ou identifiant' {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -79,15 +72,13 @@ export function UserAuthForm({
               <FormMessage />
               <Link
                 to='/forgot-password'
-                  search={{ mode: 'forgot' }} 
+                search={{ mode: 'forgot' }}
                 className='absolute inset-e-0 -top-0.5 text-sm font-medium text-muted-foreground hover:opacity-75'
               >
-                Mot de passe oublié?
+                Mot de passe oublié ?
               </Link>
             </FormItem>
           )}
-
-          
         />
         {isError && (
           <div className='flex items-center gap-2 text-red-600 font-medium justify-center text-xs'>
@@ -97,7 +88,7 @@ export function UserAuthForm({
         )}
         <Button className='mt-2 bg-[#009460] hover:bg-[#007a4f] text-white transition-colors' disabled={isPending}>
           {isPending ? <Loader2 className='animate-spin' /> : <LogIn />}
-          {isPending ? "Connexion .." : "Se connecter"}
+          {isPending ? 'Connexion ..' : 'Se connecter'}
         </Button>
       </form>
     </Form>

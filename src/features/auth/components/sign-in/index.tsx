@@ -20,7 +20,7 @@ export function SignIn() {
           <div className='mb-8 flex items-center gap-3 lg:hidden'>
             <img src={logoMali} alt="SISE CPS/SEEUDE" className='size-11 object-contain rounded-full shadow-xs' />
             <div>
-              <span className='block text-lg font-extrabold tracking-tight text-zinc-900'>SISE CPS/SEEUDE</span>
+              <span className='block text-lg font-extrabold tracking-tight text-zinc-900'>CPS/SEEUDE</span>
               <span className='block text-[11px] text-zinc-500'>MEADD — PRTD-Mali</span>
             </div>
           </div>
@@ -33,7 +33,7 @@ export function SignIn() {
                 <img src={logoMali} alt="Mali" className='size-8 object-contain rounded-full shadow-xs' />
                 <div>
                   <div className='text-xs font-bold uppercase tracking-wider text-emerald-800 leading-tight'>
-                    SISE CPS/SEEUDE
+                    CPS/SEEUDE
                   </div>
                   <div className='text-[10px] text-zinc-500'>
                     MEADD — PRTD-Mali
@@ -43,8 +43,8 @@ export function SignIn() {
               <h1 className="text-2xl font-bold tracking-tight text-zinc-900">
                 Connectez-vous à votre compte
               </h1>
-              <p className="text-xs text-zinc-500">
-                Système Informatisé de Suivi-Évaluation
+              <p className="text-xs text-zinc-500 leading-relaxed">
+                Système de suivi évaluation des politiques, stratégies, plans, programmes et projets du Secteur Eau, Environnement, Urbanisme et Domaines de l’Etat
               </p>
             </div>
 
