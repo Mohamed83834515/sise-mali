@@ -493,7 +493,7 @@ export function AppTopbar({ user }: UserProps) {
             <div
               className="hidden sm:block text-[10px] tracking-widest font-semibold uppercase mt-0.5 text-white/85 truncate"
             >
-              CPS/SEEUDE — PRTD-Mali
+              CPS/SEEUDE - PRTD-Mali
             </div>
             <div
               style={{
