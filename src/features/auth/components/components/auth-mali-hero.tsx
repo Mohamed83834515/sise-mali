@@ -1,13 +1,9 @@
 import { useEffect, useState } from 'react'
-import logoMali from '@/assets/images/logo-mali.png'
-import { MaliFlag } from '@/components/others/mali-flag'
 import { cn } from '@/lib/utils'
 
 import slideUrbanisme from '@/assets/images/auth-slides/slide-urbanisme.png'
 import slideEau from '@/assets/images/auth-slides/slide-eau.png'
-import slideEnvironnement from '@/assets/images/auth-slides/slide-environnement.png'
 import slideDomaines from '@/assets/images/auth-slides/slide-domaines.png'
-import slideTerres from '@/assets/images/auth-slides/slide-terres.png'
 
 interface SlideItem {
   title: string
@@ -25,32 +21,18 @@ const SLIDES: SlideItem[] = [
     image: slideUrbanisme,
   },
   {
-    title: 'Eau & Assainissement',
+    title: 'Eau & Environnement',
     subtitle:
-      "Accès universel à l'eau potable, préservation des ressources hydrauliques et infrastructures d'assainissement durable",
-    badge: 'Eau & Assainissement',
+      "Gestion intégrée des ressources en eau et protection de l'environnement pour un développement durable",
+    badge: 'Eau & Environnement',
     image: slideEau,
   },
   {
-    title: 'Environnement & Climat',
+    title: "Domaines de l'État",
     subtitle:
-      'Restauration des terres dégradées, préservation de la biodiversité et gestion durable des écosystèmes',
-    badge: 'Environnement & Forêts',
-    image: slideEnvironnement,
-  },
-  {
-    title: "Domaines de l'État & Foncier",
-    subtitle:
-      'Gouvernance foncière responsable, sécurisation du domaine public et aménagement concerté du territoire',
-    badge: 'Domaines & Foncier',
+      'Gestion optimale du patrimoine foncier et des domaines publics pour un aménagement territorial équilibré',
+    badge: "Domaines de l'État",
     image: slideDomaines,
-  },
-  {
-    title: 'Restauration des Terres',
-    subtitle:
-      'Gestion durable des ressources naturelles et amélioration des conditions de vie des communautés (PRTD-Mali)',
-    badge: 'PRTD-Mali',
-    image: slideTerres,
   },
 ]
 
@@ -82,35 +64,6 @@ export function AuthMaliHero() {
 
       {/* ── Voile dégradé sombre pour assurer une lisibilité parfaite ── */}
       <div className='absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/35 z-1' />
-
-      {/* ── En-tête institutionnel Mali ── */}
-      <div className='relative z-10 flex items-start justify-between p-8 lg:p-10 pb-0'>
-        <div className='flex items-center gap-3.5'>
-          <div className='flex size-14 shrink-0 items-center justify-center rounded-full bg-white p-1 shadow-lg ring-2 ring-emerald-500/40'>
-            <img
-              src={logoMali}
-              alt='Armoiries de la République du Mali'
-              className='size-full object-contain'
-            />
-          </div>
-          <div>
-            <div className='text-xs font-bold tracking-widest text-emerald-400 uppercase'>
-              RÉPUBLIQUE DU MALI
-            </div>
-            <div className='text-[10px] tracking-wider text-white/80 font-medium'>
-              Un Peuple — Un But — Une Foi
-            </div>
-            <div className='text-[10px] text-emerald-200/90 line-clamp-1 max-w-sm mt-0.5'>
-              Ministère de l'Environnement, de l'Assainissement et du Développement Durable
-            </div>
-          </div>
-        </div>
-
-        <div className='flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/20 px-3.5 py-1 text-xs font-semibold text-emerald-200 backdrop-blur-md shadow-sm'>
-          <MaliFlag width={18} height={12} className='rounded-xs' />
-          <span>CPS/SEEUDE</span>
-        </div>
-      </div>
 
       {/* ── Contenu du slide actif : Titre & Sous-titre ── */}
       <div className='relative z-10 flex flex-1 flex-col justify-center px-8 lg:px-14 py-8 max-w-2xl'>

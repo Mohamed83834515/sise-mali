@@ -55,7 +55,7 @@ export default function IndicateurContratFormDialog({
     () =>
       cadresForNiveau.map((c) => ({
         value: c.id_clc,
-        label: `${c.code_clc} — ${c.intitule_clc}`,
+        label: `${c.intitule_clc}`,
       })),
     [cadresForNiveau]
   )
