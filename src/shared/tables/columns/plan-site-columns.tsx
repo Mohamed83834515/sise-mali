@@ -40,7 +40,7 @@ export const buildPlanSiteColumns = (
             type: "text",
             key: "intutile_ds",
             title: "Libellé",
-            maxWidth: "min-w-[320px] max-w-none w-full",
+            maxWidth: "min-w-[200px] max-w-md",
         },
     ])
 
@@ -48,8 +48,8 @@ export const buildPlanSiteColumns = (
         id: `parent_${parent.id_nsc}`,
         header: parent.libelle_nsc,
         meta: {
-            className: "min-w-[160px]",
-            thClassName: "min-w-[160px]",
+            className: "min-w-[220px] max-w-md",
+            thClassName: "min-w-[220px] max-w-md",
         },
         cell: ({ row }: any) => {
             const hierarchy = getParentHierarchy(row.original)

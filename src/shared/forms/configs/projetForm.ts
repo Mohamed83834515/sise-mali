@@ -60,12 +60,12 @@ export const getProjetFormConfig = ({
 
   const filteredLocalites = selectedLevelIds.length > 0
     ? localites.filter((loc) => {
-        const nivId =
-          typeof loc.niveau_loca === 'object' && loc.niveau_loca !== null
-            ? loc.niveau_loca.id_nlc || loc.niveau_loca.nombre_nlc
-            : loc.niveau_loca
-        return selectedLevelIds.includes(Number(nivId))
-      })
+      const nivId =
+        typeof loc.niveau_loca === 'object' && loc.niveau_loca !== null
+          ? loc.niveau_loca.id_nlc || loc.niveau_loca.nombre_nlc
+          : loc.niveau_loca
+      return selectedLevelIds.includes(Number(nivId))
+    })
     : localites
 
   // Conserver les localités sélectionnées pour garantir l'affichage de leur nom
@@ -144,10 +144,10 @@ export const getProjetFormConfig = ({
   // On ne doit JAMAIS afficher de structures du premier niveau ici, ni retomber sur tout planSites
   const filteredPlanSites = filterDepartementTutelle
     ? planSites.filter((ps) => {
-        if (isLevel1PlanSite(ps)) return false
-        const parentId = getPlanSiteParentId(ps)
-        return parentId === Number(filterDepartementTutelle)
-      })
+      if (isLevel1PlanSite(ps)) return false
+      const parentId = getPlanSiteParentId(ps)
+      return parentId === Number(filterDepartementTutelle)
+    })
     : []
 
   const planSiteOpts: SelectOption[] = filteredPlanSites.map((ps) => ({
@@ -164,25 +164,25 @@ export const getProjetFormConfig = ({
     rootSecteurs.length > 0 ? rootSecteurs : secteurs
   ).map((s) => ({
     value: s.id_secteur,
-    label: s.code_secteur ? `${s.code_secteur} - ${s.intitule_secteur}` : s.intitule_secteur,
+    label: s.code_secteur ? ` ${s.intitule_secteur}` : s.intitule_secteur,
   }))
 
   // Sous-secteurs (filtrés par le secteur parent si sélectionné)
   const filteredSousSecteurs = filterSecteur
     ? secteurs.filter((s) => {
-        const parentId =
-          typeof s.parent_secteur === 'object' && s.parent_secteur !== null
-            ? (s.parent_secteur as any).id_secteur
-            : s.parent_secteur
-        return parentId === filterSecteur
-      })
+      const parentId =
+        typeof s.parent_secteur === 'object' && s.parent_secteur !== null
+          ? (s.parent_secteur as any).id_secteur
+          : s.parent_secteur
+      return parentId === filterSecteur
+    })
     : secteurs.filter((s) => !!s.parent_secteur)
 
   const sousSecteurOpts: SelectOption[] = (
     filteredSousSecteurs.length > 0 ? filteredSousSecteurs : secteurs
   ).map((s) => ({
     value: s.id_secteur,
-    label: s.code_secteur ? `${s.code_secteur} - ${s.intitule_secteur}` : s.intitule_secteur,
+    label: s.code_secteur ? ` ${s.intitule_secteur}` : s.intitule_secteur,
   }))
 
   // ── Autres options ──
@@ -282,9 +282,9 @@ export const getProjetFormConfig = ({
       },
       {
         name: 'duree_projet',
-        label: 'Durée (en mois)',
+        label: 'Durée (en années)',
         type: 'number',
-        placeholder: 'Ex : 36, 80…',
+        placeholder: 'Ex : 3, 5…',
         required: true,
         min: 1,
         gridCols: 2,

@@ -32,7 +32,7 @@ export function SignIn() {
                     RÉPUBLIQUE DU MALI
                   </div>
                   <div className='text-[10px] tracking-wide text-zinc-600 font-medium'>
-                    Un Peuple — Un But — Une Foi
+                    Un Peuple - Un But - Une Foi
                   </div>
                   <div className='text-[10px] text-zinc-500 leading-snug mt-0.5'>
                     Ministère de l'Environnement, de l'Assainissement et du Développement Durable
@@ -62,11 +62,11 @@ export function SignIn() {
             {/* CGU */}
             <p className='text-center text-xs text-zinc-400'>
               En vous connectant, vous acceptez nos{' '}
-              <a href='/terms' className='underline underline-offset-2 hover:text-zinc-700'>
+              <a href='/#' className='underline underline-offset-2 hover:text-zinc-700'>
                 Conditions d'utilisation
               </a>{' '}
               et notre{' '}
-              <a href='/privacy' className='underline underline-offset-2 hover:text-zinc-700'>
+              <a href='/#' className='underline underline-offset-2 hover:text-zinc-700'>
                 Politique de confidentialité
               </a>
               .

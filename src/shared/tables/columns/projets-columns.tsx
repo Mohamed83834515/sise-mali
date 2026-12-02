@@ -73,7 +73,7 @@ export function buildProjetsColumns({
       ),
       cell: ({ row }) => (
         <span className='tabular-nums text-muted-foreground'>
-          {row.original.duree_projet} mois
+          {row.original.duree_projet} {Number(row.original.duree_projet) > 1 ? 'ans' : 'an'}
         </span>
       ),
       enableHiding: false,

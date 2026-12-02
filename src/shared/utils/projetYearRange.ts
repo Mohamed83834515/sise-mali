@@ -5,9 +5,9 @@ export function getProjetYearRangeFromMonths(projet?: Projet | null): number[] {
   const anneeDebut = dateDebut.getFullYear()
   if (!Number.isFinite(anneeDebut)) return []
 
-  const dureeMois = projet.duree_projet || 1
+  const dureeAnnees = projet.duree_projet || 1
   const dateFin = new Date(dateDebut)
-  dateFin.setMonth(dateFin.getMonth() + dureeMois)
+  dateFin.setFullYear(dateFin.getFullYear() + dureeAnnees)
   const anneeFin = dateFin.getFullYear()
 
   const annees: number[] = []

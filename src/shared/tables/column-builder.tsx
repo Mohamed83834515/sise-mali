@@ -104,26 +104,21 @@ export function buildColumns<T>(configs: ColumnConfig<T>[]): ColumnDef<T>[] {
             <LongText
               className={cn(
                 config.maxWidth ??
-                  (isLongTextKey ? 'min-w-[280px] max-w-none' : 'min-w-[80px] max-w-sm'),
+                  (isLongTextKey ? 'min-w-[180px] max-w-md' : 'min-w-[80px] max-w-sm'),
                 config.sticky && 'ps-3'
               )}
             >
               {row.getValue(config.key as string)}
             </LongText>
           ),
-          meta: isLongTextKey
+          meta: config.sticky
             ? {
-                className: 'w-full',
-                thClassName: 'w-full',
+                className: cn(
+                  'drop-shadow-[0_1px_2px_rgb(0_0_0_/_0.1)] dark:drop-shadow-[0_1px_2px_rgb(255_255_255_/_0.1)]',
+                  'inset-s-6 ps-0.5 max-md:sticky @4xl/content:table-cell @4xl/content:drop-shadow-none'
+                ),
               }
-            : config.sticky
-              ? {
-                  className: cn(
-                    'drop-shadow-[0_1px_2px_rgb(0_0_0_/_0.1)] dark:drop-shadow-[0_1px_2px_rgb(255_255_255_/_0.1)]',
-                    'inset-s-6 ps-0.5 max-md:sticky @4xl/content:table-cell @4xl/content:drop-shadow-none'
-                  ),
-                }
-              : undefined,
+            : undefined,
           enableHiding: false,
         }
       }

@@ -5,7 +5,7 @@ export function computeDateCloture(
   const start = new Date(projet.date_demarrage_projet)
   if (Number.isNaN(start.getTime())) return null
   const end = new Date(start)
-  end.setMonth(end.getMonth() + (projet.duree_projet || 0))
+  end.setFullYear(end.getFullYear() + (projet.duree_projet || 0))
   return end
 }
 
@@ -34,7 +34,7 @@ export function computeDureeConsommee(projet: Projet) {
   const now = new Date()
   const elapsedMs = Math.max(0, now.getTime() - start.getTime())
   const elapsedMonths = Math.round(elapsedMs / (1000 * 60 * 60 * 24 * 30.44))
-  const totalMonths = projet.duree_projet || 1
+  const totalMonths = (projet.duree_projet || 1) * 12
   const percent = Math.min(100, Math.round((elapsedMonths / totalMonths) * 100))
   return { elapsedMonths, totalMonths, percent }
 }

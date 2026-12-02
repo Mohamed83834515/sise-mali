@@ -4,10 +4,8 @@ import { PERIODICITE_OPTIONS } from "./periodiciteOptions";
 export const getIndicateurCadreResultatFormConfigForDialog = ({
   cadreOptions,
   acteurOptions,
-  personnelOptions,
   isLoadingCadres,
   isLoadingActeurs,
-  isLoadingPersonnels,
   hideCadreField = false,
   hideNiveauField = false,
   niveauOptions = [],
@@ -15,7 +13,7 @@ export const getIndicateurCadreResultatFormConfigForDialog = ({
 }: {
   cadreOptions: SelectOption[];
   acteurOptions: SelectOption[];
-  personnelOptions: SelectOption[];
+  personnelOptions?: SelectOption[];
   isLoadingCadres?: boolean;
   isLoadingActeurs?: boolean;
   isLoadingPersonnels?: boolean;
@@ -27,44 +25,44 @@ export const getIndicateurCadreResultatFormConfigForDialog = ({
   fields: [
     ...(hideCadreField
       ? [
-          {
-            name: "code_cr_iop",
-            label: "Cadre de résultat",
-            type: "hidden" as const,
-          },
-        ]
+        {
+          name: "code_cr_iop",
+          label: "Cadre de résultat",
+          type: "hidden" as const,
+        },
+      ]
       : [
-          {
-            name: "code_cr_iop",
-            label: "Cadre de résultat",
-            type: "select" as const,
-            placeholder: "Sélectionnez un cadre de résultat",
-            required: true,
-            options: cadreOptions,
-            isLoading: isLoadingCadres,
-            gridCols: 2 as const,
-          },
-        ]),
+        {
+          name: "code_cr_iop",
+          label: "Cadre de résultat",
+          type: "select" as const,
+          placeholder: "Sélectionnez un cadre de résultat",
+          required: true,
+          options: cadreOptions,
+          isLoading: isLoadingCadres,
+          gridCols: 2 as const,
+        },
+      ]),
     ...(hideNiveauField
       ? [
-          {
-            name: "niveau_iop",
-            label: "Niveau",
-            type: "hidden" as const,
-          },
-        ]
+        {
+          name: "niveau_iop",
+          label: "Niveau",
+          type: "hidden" as const,
+        },
+      ]
       : [
-          {
-            name: "niveau_iop",
-            label: "Niveau",
-            type: "select" as const,
-            placeholder: "Sélectionnez un niveau",
-            required: true,
-            options: niveauOptions,
-            isLoading: isLoadingNiveaux,
-            gridCols: 2 as const,
-          },
-        ]),
+        {
+          name: "niveau_iop",
+          label: "Niveau",
+          type: "select" as const,
+          placeholder: "Sélectionnez un niveau",
+          required: true,
+          options: niveauOptions,
+          isLoading: isLoadingNiveaux,
+          gridCols: 2 as const,
+        },
+      ]),
     {
       name: "projet_iop",
       label: "Projet",
@@ -109,12 +107,7 @@ export const getIndicateurCadreResultatFormConfigForDialog = ({
     {
       name: "responsable_iop",
       label: "Responsable",
-      type: "select",
-      placeholder: "Sélectionner un responsable",
-      required: true,
-      options: personnelOptions,
-      isLoading: isLoadingPersonnels,
-      gridCols: 2,
+      type: "hidden" as const,
     },
     {
       name: "structure_iop",
@@ -124,7 +117,7 @@ export const getIndicateurCadreResultatFormConfigForDialog = ({
       required: false,
       options: acteurOptions,
       isLoading: isLoadingActeurs,
-      gridCols: 2,
+      gridCols: 1,
     },
     {
       name: "description_iop",

@@ -5,7 +5,7 @@ export type PtbaVersionOption = {
   value: string
 }
 
-/** Années de durée du projet (démarrage + durée en mois). */
+/** Années de durée du projet (démarrage + durée en années). */
 export function getProjetPtbaYears(projet: Projet): number[] {
   return getProjetYearRangeFromMonths(projet)
 }

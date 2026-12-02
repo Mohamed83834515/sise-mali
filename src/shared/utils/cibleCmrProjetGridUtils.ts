@@ -27,9 +27,8 @@ export function getProjetYearRange(projet?: Projet | null): number[] {
   const startYear = new Date(projet.date_demarrage_projet).getFullYear()
   if (!Number.isFinite(startYear)) return []
 
-  // ✅ Convertir la durée en mois en années (arrondi à l'entier supérieur)
-  const dureeMois = projet.duree_projet || 1
-  const dureeAnnees = Math.ceil(dureeMois / 12)
+  // ✅ Durée du projet en années
+  const dureeAnnees = Math.max(1, Math.ceil(Number(projet.duree_projet) || 1))
   
   return Array.from({ length: dureeAnnees }, (_, index) => startYear + index)
 }

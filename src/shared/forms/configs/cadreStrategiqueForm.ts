@@ -51,25 +51,25 @@ export function getCadreStrategiqueFormConfigForDialog({
         label: 'Abrégé',
         type: 'text',
         placeholder: "Entrez l'abrégé",
-        required: true,
+        required: false,
         gridCols: 2,
       },
       ...(showParent
         ? [
-            {
-              name: 'parent_cs',
-              label: parentLabel,
-              type: 'select' as const,
-              placeholder:
-                parentOptions.length > 0
-                  ? '-- Choisir un parent --'
-                  : 'Aucun parent disponible',
-              required: false,
-              options: parentOptions,
-              disabled: parentDisabled || parentOptions.length === 0,
-              gridCols: 2 as const,
-            },
-          ]
+          {
+            name: 'parent_cs',
+            label: parentLabel,
+            type: 'select' as const,
+            placeholder:
+              parentOptions.length > 0
+                ? '-- Choisir un parent --'
+                : 'Aucun parent disponible',
+            required: false,
+            options: parentOptions,
+            disabled: parentDisabled || parentOptions.length === 0,
+            gridCols: 2 as const,
+          },
+        ]
         : []),
     ],
   }

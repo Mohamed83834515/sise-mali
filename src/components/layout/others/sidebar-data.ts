@@ -173,12 +173,11 @@ export const sidebarData: SidebarData = {
               url: '/projet-programme/projets',
               icon: FolderOpen,
             },
-
-            {
-              title: 'Zones agro-écologiques',
-              url: '/projet-programme/zone-de-collecte',
-              icon: MapPin,
-            },
+            // {
+            //   title: 'Zones agro-écologiques',
+            //   url: '/projet-programme/zone-de-collecte',
+            //   icon: MapPin,
+            // },
           ],
         },
 

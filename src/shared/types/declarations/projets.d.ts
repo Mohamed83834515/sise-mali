@@ -87,7 +87,7 @@ declare type ConventionApiPayload = {
 declare interface FinancementProjet {
   id_part: number
   code_type: string
-  intitule: string
+  intitule?: string
   montant: number
   date_accord: string
   observation?: string
@@ -104,7 +104,7 @@ declare interface FinancementProjet {
 
 declare type FinancementProjetApiPayload = {
   code_type: string
-  intitule: string
+  intitule?: string
   montant: number
   date_accord: string
   observation?: string

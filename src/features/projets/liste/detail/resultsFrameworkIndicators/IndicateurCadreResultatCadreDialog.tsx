@@ -146,7 +146,7 @@ export default function IndicateurCadreResultatCadreDialog({
           <DialogHeader className='border-b px-6 py-4'>
             <DialogTitle>Indicateurs de résultats</DialogTitle>
             <DialogDescription>
-              {cadre.code_cr} — {cadre.intutile_cr}
+              {cadre.code_cr} - {cadre.intutile_cr}
               {niveauLabel ? ` · Niveau ${niveauLabel}` : ''}
               {` · Projet ${codeProjet}`}
             </DialogDescription>
@@ -208,7 +208,7 @@ export default function IndicateurCadreResultatCadreDialog({
                 : 'Nouvel indicateur de résultat'}
             </DialogTitle>
             <DialogDescription>
-              Cadre : {cadre.code_cr} — {cadre.intutile_cr}
+              Cadre : {cadre.code_cr} - {cadre.intutile_cr}
               {niveauLabel ? ` · Niveau ${niveauLabel}` : ''}
               {` · Projet ${codeProjet}`}
             </DialogDescription>

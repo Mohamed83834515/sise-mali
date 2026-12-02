@@ -37,11 +37,24 @@ type ColumnWidthMeta = {
   mergeSubHeaders?: boolean
 }
 
+const CSS_LENGTH_REGEX = /^(\d+(\.\d+)?(px|rem|em|%|vw|vh|ch)|auto|fit-content|min-content|max-content|clamp\(|min\(|max\()/i
+
 function columnWidthStyle(meta?: ColumnWidthMeta) {
-  if (!meta?.width && !meta?.maxWidth) return undefined
+  const width =
+    typeof meta?.width === 'number' ||
+    (typeof meta?.width === 'string' && CSS_LENGTH_REGEX.test(meta.width.trim()))
+      ? meta.width
+      : undefined
+  const maxWidth =
+    typeof meta?.maxWidth === 'number' ||
+    (typeof meta?.maxWidth === 'string' && CSS_LENGTH_REGEX.test(meta.maxWidth.trim()))
+      ? meta.maxWidth
+      : width
+
+  if (!width && !maxWidth) return undefined
   return {
-    width: meta.width,
-    maxWidth: meta.maxWidth ?? meta.width,
+    ...(width ? { width } : {}),
+    ...(maxWidth ? { maxWidth } : {}),
   }
 }
 
@@ -253,7 +266,7 @@ export function GenericTable<TData>({
       <div
         className={cn(
           'relative w-full min-w-0',
-          'rounded-xl border border-border/60 shadow-sm',
+          'rounded-xl border border-slate-300 dark:border-border shadow-sm',
           'overflow-x-auto', // scroll horizontal si contenu dépasse (ex: dialog étroit)
           isLoading &&
             'pointer-events-none opacity-50 transition-opacity duration-200 select-none',
@@ -273,7 +286,7 @@ export function GenericTable<TData>({
             {table.getHeaderGroups().map((headerGroup, groupIndex, headerGroups) => (
               <TableRow
                 key={headerGroup.id}
-                className='border-b border-border/60 bg-muted/60 hover:bg-muted/60'
+                className='border-b border-slate-300 dark:border-border bg-muted/70 hover:bg-muted/70'
               >
                 {headerGroup.headers.map((header) => {
                   // Sous-colonnes d'une colonne mère fusionnée verticalement
@@ -303,7 +316,7 @@ export function GenericTable<TData>({
                         // py-1.5 → header compact, pas d'espace inutile
                         'px-4 py-1.5 text-xs font-semibold tracking-wider uppercase',
                         'align-middle break-words whitespace-normal text-muted-foreground',
-                        'border-r border-border/30 last:border-r-0',
+                        'border-r border-slate-200 dark:border-border/70 last:border-r-0',
                         // Colonne mère fusionnée sur plusieurs filles → centrée
                         header.colSpan > 1 && 'text-center',
                         header.column.columnDef.meta?.className,
@@ -327,7 +340,7 @@ export function GenericTable<TData>({
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row, rowIdx) => {
                 const rowClassName = cn(
-                  'group/row border-b border-border/40 last:border-b-0',
+                  'group/row border-b border-slate-200 dark:border-border/70 last:border-b-0',
                   'transition-colors duration-100',
                   rowIdx % 2 === 0 ? 'bg-background' : 'bg-muted/20',
                   'hover:bg-primary/5 data-[state=selected]:bg-primary/10',
@@ -346,7 +359,7 @@ export function GenericTable<TData>({
                     // Force l'affichage complet du texte — écrase truncate/whitespace-nowrap des colonnes enfants
                     'break-words whitespace-normal',
                     '[&_*]:!overflow-visible [&_*]:!text-clip [&_*]:!whitespace-normal',
-                    'border-r border-border/20 last:border-r-0',
+                    'border-r border-slate-200/90 dark:border-border/60 last:border-r-0',
                     `text-${align} justify-${align}`,
                     typeof cell === 'number'
                       ? ''

@@ -40,7 +40,12 @@ export function buildFinancementProjetColumns({
       header: ({ column }) => (
         <DataTableColumnHeader column={column} title='Code' />
       ),
-      cell: ({ row }) => row.original.code_type + ':' + row.original.intitule || '—',
+      cell: ({ row }) => {
+        const code = row.original.code_type?.trim()
+        const intitule = row.original.intitule?.trim()
+        if (code && intitule) return `${code} : ${intitule}`
+        return code || intitule || '—'
+      },
     },
 
     {

@@ -45,7 +45,7 @@ export const getProjetActivePersoFormConfig = (): FormConfig => ({
             name: "duree_projet",
             label: "Durée projet",
             type: "number",
-            placeholder: "Durée en mois",
+            placeholder: "Durée en années",
             required: true,
             min: 1,
             gridCols: 1,

@@ -5,6 +5,7 @@ import {
   Calendar,
   Clock,
   DollarSign,
+  FileSpreadsheet,
   Loader2,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -20,6 +21,7 @@ import {
 import { useGetProjet } from '@/shared/api/hooks/admin/projetHooks'
 import ProjetDetailTabPanel from './ProjetDetailTabPanel'
 import ProjetMiniProgress from './ProjetMiniProgress'
+import FicheDescriptiveDialog from './ficheDescriptive/FicheDescriptiveDialog'
 import {
   computeDateFin,
   computeDureeConsommee,
@@ -38,6 +40,7 @@ export default function ProjetDetail() {
   const [selectedTab, setSelectedTab] = useState<ProjetDetailTab>(
     projetDetailTabs[0]
   )
+  const [ficheOpen, setFicheOpen] = useState(false)
   const mainContentRef = useRef<HTMLDivElement>(null)
   const mainPanelRef = useRef<HTMLElement>(null)
   const skipTabScrollRef = useRef(true)
@@ -177,7 +180,7 @@ export default function ProjetDetail() {
                     Durée
                   </span>
                   <span className='text-[11px] font-semibold'>
-                    {projet.duree_projet} mois
+                    {projet.duree_projet} {Number(projet.duree_projet) > 1 ? 'ans' : 'an'}
                   </span>
                 </div>
                 <div>
@@ -216,6 +219,18 @@ export default function ProjetDetail() {
                     {duree.elapsedMonths} mois / {duree.totalMonths} mois
                   </p>
                 </div>
+              </div>
+
+              <div className='border-t pt-2.5'>
+                <Button
+                  type='button'
+                  size='sm'
+                  onClick={() => setFicheOpen(true)}
+                  className='h-8 w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold'
+                >
+                  <FileSpreadsheet className='mr-1.5 h-3.5 w-3.5' />
+                  Fiche descriptive
+                </Button>
               </div>
 
               {/* <div className='border-t pt-2.5'>
@@ -349,6 +364,11 @@ export default function ProjetDetail() {
           </Card>
         </main>
       </div>
+      <FicheDescriptiveDialog
+        projet={projet}
+        open={ficheOpen}
+        onOpenChange={setFicheOpen}
+      />
     </Main>
   )
 }

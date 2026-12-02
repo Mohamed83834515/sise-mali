@@ -12,15 +12,7 @@ export function getFinancementProjetFormConfig(
         type: 'text',
         placeholder: 'Ex. TP-001',
         required: true,
-        gridCols: 2,
-      },
-      {
-        name: 'intitule',
-        label: 'Intitulé',
-        type: 'text',
-        placeholder: 'Intitulé du financement',
-        required: true,
-        gridCols: 2,
+        gridCols: 1,
       },
       {
         name: 'mode_financement',

@@ -27,7 +27,7 @@ export function resolveNiveauCrLabel(
 ): string | null {
   const populated = cadre.niveau
   if (populated?.libelle_ncr) {
-    return `${populated.nombre_ncr} — ${populated.libelle_ncr}`
+    return `${populated.nombre_ncr} - ${populated.libelle_ncr}`
   }
 
   const niveauId = resolveNiveauCrId(cadre.niveau_cr)
@@ -36,7 +36,7 @@ export function resolveNiveauCrLabel(
   const niveau = niveaux.find((n) => n.id_ncr === niveauId)
   if (!niveau) return null
 
-  return `${niveau.nombre_ncr} — ${niveau.libelle_ncr}`
+  return `${niveau.nombre_ncr} - ${niveau.libelle_ncr}`
 }
 
 export function resolveResponsableIopForForm(
@@ -66,7 +66,7 @@ export function resolveResponsableIopLabel(
   if (typeof value === 'string' && Number.isNaN(Number(value))) return value
 
   const id = Number(value)
-  if (!Number.isFinite(id)) return '—'
+  if (!Number.isFinite(id)) return '-'
 
   const personnel = personnels.find((p) => Number(p.id_personnel_perso) === id)
   if (personnel) {

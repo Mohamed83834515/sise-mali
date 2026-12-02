@@ -76,7 +76,7 @@ export default function FinancementProjetFormDialog({
 
     const payload = {
       code_type: data.code_type.trim(),
-      intitule: data.intitule.trim(),
+      ...(data.intitule?.trim() ? { intitule: data.intitule.trim() } : {}),
       montant: Number(data.montant),
       date_accord: data.date_accord,
       observation: data.observation?.trim() || undefined,

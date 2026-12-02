@@ -78,8 +78,8 @@ export function resolveBailleurLabel(
 ): string {
   const embedded =
     typeof value === 'object' && value !== null
-      ? value.description_acteur?.trim() ||
-        value.nom_acteur?.trim() ||
+      ? value.nom_acteur?.trim() ||
+        value.description_acteur?.trim() ||
         value.code_acteur
       : null
   if (embedded) return embedded
@@ -88,8 +88,8 @@ export function resolveBailleurLabel(
   if (id != null && signatairesById?.has(id)) {
     const acteur = signatairesById.get(id)!
     return (
-      acteur.description_acteur?.trim() ||
       acteur.nom_acteur?.trim() ||
+      acteur.description_acteur?.trim() ||
       acteur.code_acteur ||
       String(id)
     )

@@ -9,8 +9,8 @@ export const financementProjetSchema = z.object({
     .max(50, 'Le code ne peut pas dépasser 50 caractères'),
   intitule: z
     .string()
-    .min(1, "L'intitulé est requis")
-    .max(200, "L'intitulé ne peut pas dépasser 200 caractères"),
+    .max(200, "L'intitulé ne peut pas dépasser 200 caractères")
+    .optional(),
   montant: z.coerce
     .number()
     .min(0, 'Le montant doit être positif ou nul'),

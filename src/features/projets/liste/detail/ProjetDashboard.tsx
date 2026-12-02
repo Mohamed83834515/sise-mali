@@ -35,6 +35,7 @@ import { resolveRelationId } from '@/shared/utils/resolveApiRelation'
 import { computeDureeConsommee, formatDateFr } from './projetDetailUtils'
 import { KpiIndicateurs } from './KpiIndicateurs'
 import ProjetRapportOrDialog from './rapport/ProjetRapportOrDialog'
+import FicheDescriptiveDialog from './ficheDescriptive/FicheDescriptiveDialog'
 
 interface ProjetDashboardProps {
   projet: Projet
@@ -43,6 +44,7 @@ interface ProjetDashboardProps {
 export default function ProjetDashboard({ projet }: ProjetDashboardProps) {
   const idProjet = projet.id_projet
   const [rapportOpen, setRapportOpen] = useState(false)
+  const [ficheOpen, setFicheOpen] = useState(false)
 
   // ── Données des onglets actifs ─────────────────────────────────────────────
   const { data: financements = [] } = useGetFinancementsProjet(idProjet)
@@ -213,12 +215,26 @@ export default function ProjetDashboard({ projet }: ProjetDashboardProps) {
           </p>
         </div>
         <div className='flex items-center gap-2'>
+          <Button
+            type='button'
+            onClick={() => setFicheOpen(true)}
+            className='bg-emerald-600 hover:bg-emerald-700 text-white'
+          >
+            <FileText className='h-4 w-4 mr-1.5' />
+            Fiche descriptive
+          </Button>
           <Button type='button' variant='outline' onClick={() => setRapportOpen(true)}>
             <FileText className='h-4 w-4 mr-1.5' />
             Rapport du projet
           </Button>
         </div>
       </div>
+
+      <FicheDescriptiveDialog
+        projet={projet}
+        open={ficheOpen}
+        onOpenChange={setFicheOpen}
+      />
 
       <ProjetRapportOrDialog
         projet={projet}

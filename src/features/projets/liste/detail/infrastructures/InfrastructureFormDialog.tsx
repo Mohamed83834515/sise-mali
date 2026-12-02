@@ -489,7 +489,7 @@ export default function InfrastructureFormDialog({
                       key={s.id_secteur}
                       value={String(s.id_secteur)}
                     >
-                      {s.code_secteur} - {s.intitule_secteur}
+                      {s.intitule_secteur}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -528,7 +528,7 @@ export default function InfrastructureFormDialog({
                       key={s.id_secteur}
                       value={String(s.id_secteur)}
                     >
-                      {s.code_secteur} - {s.intitule_secteur}
+                      {s.intitule_secteur}
                     </SelectItem>
                   ))}
                 </SelectContent>

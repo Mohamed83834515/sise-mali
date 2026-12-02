@@ -3,7 +3,6 @@ import { createFileRoute } from '@tanstack/react-router'
 import {
   Settings,
   Ruler,
-  MapPin,
   Briefcase,
   Building,
   HardHat,
@@ -15,7 +14,6 @@ import { Main } from '@/components/layout/others/main'
 import { useColor, HEADER_COLORS } from '@/stores/others/color-store'
 import { SystemPage } from './system'
 import { UnitesIndicateurPage } from './unites-indicateur'
-import { TypeZonePage } from './type-zone'
 import { FonctionPage } from './fonction'
 import {
   BureauControlePage,
@@ -31,7 +29,6 @@ export const Route = createFileRoute('/_authenticated/parametrage/autres')({
 type TabId =
   | 'system'
   | 'unity'
-  | 'zone'
   | 'fonction'
   | 'bureau'
   | 'entreprise'
@@ -40,7 +37,7 @@ type TabId =
 const TABS: { id: TabId; label: string; icon: React.ElementType }[] = [
   { id: 'system', label: 'Système', icon: Settings },
   { id: 'unity', label: 'Unités indicateurs', icon: Ruler },
-  { id: 'zone', label: 'Type zone', icon: MapPin },
+  // { id: 'zone', label: 'Type zone', icon: MapPin },
   { id: 'fonction', label: 'Fonction', icon: Briefcase },
   { id: 'bureau', label: 'Bureaux de contrôle', icon: Building },
   { id: 'entreprise', label: 'Entreprises de travaux', icon: HardHat },
@@ -95,9 +92,9 @@ function AutresParametrageLayout() {
             <TabsContent value='unity'>
               <UnitesIndicateurPage />
             </TabsContent>
-            <TabsContent value='zone'>
+            {/* <TabsContent value='zone'>
               <TypeZonePage />
-            </TabsContent>
+            </TabsContent> */}
             <TabsContent value='fonction'>
               <FonctionPage />
             </TabsContent>
