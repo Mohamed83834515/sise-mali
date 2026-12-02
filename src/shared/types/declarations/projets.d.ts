@@ -330,4 +330,23 @@ declare interface PhaseProjet {
   projet: number | Projet
 }
 
+declare interface SuiviIndicateurCmrProjet {
+  id_suivi_icp: number
+  valeur_suivi_icp: number
+  date_suivi_icp: string
+  annee_suivi_icp?: number | null
+  personnel_icp?: number | null
+  commune_icp?: number | null
+  indicateur_icp: number
+}
+
+declare interface SuiviIndicateurCmrProjetPayload {
+  valeur_suivi_icp: number
+  date_suivi_icp: string
+  annee_suivi_icp: number
+  personnel_icp: number
+  commune_icp: number | null
+  indicateur_icp: number
+}
+
 

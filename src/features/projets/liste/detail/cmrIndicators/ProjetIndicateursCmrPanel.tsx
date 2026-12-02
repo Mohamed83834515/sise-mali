@@ -33,6 +33,7 @@ import { sortNiveauxCadreResultat } from '@/shared/utils/cadreResultatUtils'
 import CiblesCmrIndicateurDialog from './CiblesCmrIndicateurDialog'
 import IndicateurCmrProjetDetailView from './IndicateurCmrProjetDetailView'
 import IndicateurCmrProjetFormPanel from './IndicateurCmrProjetFormPanel'
+import SuiviIndicateurCmrDialog from './SuiviIndicateurCmrDialog'
 import {
   countIndicateursCmrProjetByNiveau,
   filterCadresResultatByNiveau,
@@ -64,6 +65,9 @@ export default function ProjetIndicateursCmrPanel({ projet }: { projet: Projet }
   const [modal, setModal] = useState<ModalState | null>(null)
   const [ciblesOpen, setCiblesOpen] = useState(false)
   const [indicateurForCibles, setIndicateurForCibles] =
+    useState<IndicateurCmrProjet | null>(null)
+  const [suiviOpen, setSuiviOpen] = useState(false)
+  const [indicateurForSuivi, setIndicateurForSuivi] =
     useState<IndicateurCmrProjet | null>(null)
   const [selectedIndicateurId, setSelectedIndicateurId] = useState<number | null>(
     null
@@ -144,6 +148,16 @@ export default function ProjetIndicateursCmrPanel({ projet }: { projet: Projet }
     if (!open) setIndicateurForCibles(null)
   }, [])
 
+  const handleOpenSuivi = useCallback((ind: IndicateurCmrProjet) => {
+    setIndicateurForSuivi(ind)
+    setSuiviOpen(true)
+  }, [])
+
+  const handleCloseSuivi = useCallback((open: boolean) => {
+    setSuiviOpen(open)
+    if (!open) setIndicateurForSuivi(null)
+  }, [])
+
   const indicateurColumns = useMemo(
     () =>
       buildIndicateurCmrColumns<IndicateurCmrProjet>({
@@ -151,6 +165,7 @@ export default function ProjetIndicateursCmrPanel({ projet }: { projet: Projet }
         onEdit: handleEditIndicateur,
         onDeleteRequest: handleDeleteIndicateurRequest,
         onOpenCibles: handleOpenCibles,
+        onSuivi: handleOpenSuivi,
         hideReferentielColumn: true,
       }),
     [
@@ -158,6 +173,7 @@ export default function ProjetIndicateursCmrPanel({ projet }: { projet: Projet }
       handleEditIndicateur,
       handleDeleteIndicateurRequest,
       handleOpenCibles,
+      handleOpenSuivi,
     ]
   )
 
@@ -337,6 +353,13 @@ export default function ProjetIndicateursCmrPanel({ projet }: { projet: Projet }
           </div>
         </DialogContent>
       </Dialog>
+
+      <SuiviIndicateurCmrDialog
+        open={suiviOpen}
+        onOpenChange={handleCloseSuivi}
+        projet={projet}
+        indicateur={indicateurForSuivi}
+      />
     </>
   )
 }
