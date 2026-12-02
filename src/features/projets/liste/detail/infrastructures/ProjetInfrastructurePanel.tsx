@@ -21,6 +21,7 @@ import { useGetEntreprisesTravaux } from '@/shared/api/hooks/admin/entrepriseTra
 import { useGetTypesInfrastructures } from '@/shared/api/hooks/admin/typeInfrastructureHooks'
 import { useGetAllLocalites } from '@/shared/api/hooks/admin/localiteHooks'
 import InfrastructureFormDialog from './InfrastructureFormDialog'
+import { InfrastructureDetailView } from './InfrastructureDetailView'
 
 type ProjetInfrastructurePanelProps = {
   projet: Projet
@@ -41,6 +42,7 @@ export default function ProjetInfrastructurePanel({
 
   const [formOpen, setFormOpen] = useState(false)
   const [selectedInfra, setSelectedInfra] = useState<Infrastructure | null>(null)
+  const [detailInfra, setDetailInfra] = useState<Infrastructure | null>(null)
   const [deleteOpen, setDeleteOpen] = useDialogState<'delete'>(null)
   const [infraToDelete, setInfraToDelete] = useState<Infrastructure | null>(null)
 
@@ -120,6 +122,7 @@ export default function ProjetInfrastructurePanel({
         bureauxById,
         entreprisesById,
         localitesById,
+        onView: (row) => setDetailInfra(row),
         onEdit: handleEdit,
         onDeleteRequest: handleDeleteRequest,
       }),
@@ -140,6 +143,20 @@ export default function ProjetInfrastructurePanel({
         setDeleteOpen(null)
       },
     })
+  }
+
+  if (detailInfra) {
+    return (
+      <InfrastructureDetailView
+        projet={projet}
+        infrastructure={detailInfra}
+        onBack={() => setDetailInfra(null)}
+        typesById={typesById}
+        bureauxById={bureauxById}
+        entreprisesById={entreprisesById}
+        localitesById={localitesById}
+      />
+    )
   }
 
   return (

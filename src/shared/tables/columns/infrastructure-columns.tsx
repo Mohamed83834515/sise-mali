@@ -1,4 +1,6 @@
 import type { ColumnDef } from '@tanstack/react-table'
+import { Eye } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import { DataTableColumnHeader } from '@/components/data-table/column-header'
 import { buildEditDeleteActionsColumn } from '@/shared/tables/buildEditDeleteActionsColumn'
 import { resolveRelationId } from '@/shared/utils/resolveApiRelation'
@@ -23,6 +25,7 @@ export function buildInfrastructureColumns({
   bureauxById,
   entreprisesById,
   localitesById,
+  onView,
   onEdit,
   onDeleteRequest,
 }: {
@@ -30,6 +33,7 @@ export function buildInfrastructureColumns({
   bureauxById?: Map<number, BureauControle>
   entreprisesById?: Map<number, EntrepriseTravaux>
   localitesById?: Map<number, Localite>
+  onView?: (row: Infrastructure) => void
   onEdit: (row: Infrastructure) => void
   onDeleteRequest: (row: Infrastructure) => void
 }): ColumnDef<Infrastructure>[] {
@@ -164,6 +168,30 @@ export function buildInfrastructureColumns({
         return id ? String(id) : '—'
       },
     },
+    ...(onView
+      ? [
+          {
+            id: 'detail',
+            header: ({ column }) => (
+              <DataTableColumnHeader column={column} title='Détail' />
+            ),
+            cell: ({ row }) => (
+              <Button
+                type='button'
+                size='sm'
+                variant='outline'
+                onClick={() => onView(row.original)}
+                className='h-7 gap-1.5 border-sky-200 bg-sky-50 text-sky-700 hover:bg-sky-100 hover:text-sky-800'
+              >
+                <Eye className='h-3.5 w-3.5' />
+                <span className='text-xs font-medium'>Détail</span>
+              </Button>
+            ),
+            enableSorting: false,
+            enableHiding: false,
+          } satisfies ColumnDef<Infrastructure>,
+        ]
+      : []),
     buildEditDeleteActionsColumn<Infrastructure>({
       onEdit,
       onDeleteRequest,

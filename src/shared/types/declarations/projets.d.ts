@@ -349,4 +349,38 @@ declare interface SuiviIndicateurCmrProjetPayload {
   indicateur_icp: number
 }
 
+declare interface SuiviInfrastructureMedia {
+  id_media: number
+  suivi_infrastructure: number
+  type_media: 'IMAGE' | 'VIDEO'
+  fichier: string
+  nom_fichier: string
+  taille_octets: number
+  created_at?: string
+}
+
+declare interface SuiviInfrastructure {
+  id_suivi_inf: number
+  infrastructure: number | Infrastructure
+  nom_infrastructure?: string
+  nom_projet?: string
+  date_suivi_inf: string
+  montant_decaisse_inf: number
+  taux_exec_financiere_inf: number
+  taux_exec_physique_inf: number
+  niveau_avancement_inf: string
+  difficultes_inf?: string
+  enregistrer_par?: {
+    n_personnel?: number
+    id_personnel_perso?: string
+    prenom_perso?: string
+    nom_perso?: string
+    email?: string
+    contact_perso?: string
+  } | number | null
+  medias?: SuiviInfrastructureMedia[]
+  created_at?: string
+  updated_at?: string
+}
+
 
